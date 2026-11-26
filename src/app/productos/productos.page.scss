@@ -1,0 +1,287 @@
+
+/* =====================================
+   FONDO GENERAL
+===================================== */
+
+.products-content {
+  --background: #f5f6fa;
+}
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.page-heading {
+  padding: 22px 18px 12px;
+
+  h2 {
+    margin: 0 0 7px;
+    color: #171923;
+    font-size: 21px;
+    font-weight: 750;
+  }
+
+  p {
+    margin: 0 0 10px;
+    color: #737987;
+    font-size: 13px;
+  }
+
+  span {
+    color: #5367d8;
+    font-size: 12px;
+    font-weight: 650;
+  }
+}
+
+/* =====================================
+   LISTA DE PRODUCTOS
+===================================== */
+
+.products-list {
+  background: transparent;
+  padding: 8px 12px;
+}
+
+ion-item-sliding {
+  margin-bottom: 10px;
+}
+
+/* =====================================
+   TARJETAS
+===================================== */
+
+.product-item {
+  --background: #ffffff;
+  --border-radius: 14px;
+  --padding-start: 10px;
+  --inner-padding-end: 5px;
+  --min-height: 92px;
+  --border-width: 0;
+
+  margin-bottom: 10px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* =====================================
+   IMAGEN
+===================================== */
+
+.product-image {
+  width: 75px;
+  min-width: 75px;
+  height: 75px;
+  margin-right: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  border-radius: 10px;
+  background: #f4f5f8;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+/* =====================================
+   INFORMACIÓN DEL PRODUCTO
+===================================== */
+
+.product-brand {
+  display: block;
+  margin-bottom: 4px;
+  color: #6876d9;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.product-item ion-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 4px;
+}
+
+.product-item ion-label h2 {
+  margin: 0;
+  color: #20232c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.product-price {
+  margin-top: 7px !important;
+  color: #171923 !important;
+  font-size: 13px !important;
+  font-weight: 750;
+}
+
+/* =====================================
+   BOTONES FAVORITOS, DETALLES Y CARRITO
+===================================== */
+
+.product-item ion-button {
+  display: flex;
+  flex: 0 0 34px;
+
+  width: 34px;
+  min-width: 34px;
+  max-width: 34px;
+  height: 40px;
+
+  margin: 0;
+  padding: 0;
+
+  --padding-start: 0;
+  --padding-end: 0;
+  --color: #5367d8;
+}
+
+.product-item ion-button ion-icon {
+  display: block;
+  font-size: 19px;
+}
+
+.product-item ion-button ion-icon[name="heart"] {
+  color: #eb5265;
+}
+
+/* =====================================
+   DESLIZAMIENTO
+===================================== */
+
+ion-item-options {
+  background: transparent;
+  align-items: center;
+}
+
+/* =====================================
+   BOTÓN ELIMINAR SIN FONDO
+===================================== */
+
+ion-item-option.delete-option {
+  --background: transparent;
+  --color: #c43d50;
+
+  width: 76px;
+  min-width: 76px;
+  max-width: 76px;
+  height: 70px;
+
+  margin: 0 5px;
+  text-transform: none;
+}
+
+/* Superficie transparente */
+
+ion-item-option.delete-option::part(native) {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: 0;
+  box-shadow: none !important;
+
+  color: #c43d50;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-transform: none;
+}
+
+/* Icono y texto */
+
+.delete-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  ion-icon {
+    width: 29px;
+    height: 29px;
+    padding: 5px;
+    box-sizing: border-box;
+
+    background: transparent;
+    color: #c43d50;
+    font-size: 24px;
+  }
+
+  span {
+    color: #c43d50;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: none;
+  }
+}
+
+/* =====================================
+   ESTADO VACÍO
+===================================== */
+
+.empty-products {
+  padding: 55px 20px;
+  text-align: center;
+  color: #777;
+
+  ion-icon {
+    font-size: 45px;
+    color: #a0a7b5;
+  }
+
+  h3 {
+    color: #292d38;
+  }
+}
+
+/* =====================================
+   NAVEGACIÓN INFERIOR
+===================================== */
+
+.bottom-navigation {
+  background: #ffffff;
+  border-top: 1px solid #e8eaf0;
+
+  ion-toolbar {
+    --background: #ffffff;
+    --min-height: 65px;
+    padding: 0;
+  }
+}
+
+.nav-items {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 5px 4px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+
+  border: none;
+  background: transparent;
+
+  color: #a1aab5;
+  font-size: 11px;
+  padding: 5px 12px;
+
+  ion-icon {
+    font-size: 22px;
+  }
+
+  &.selected {
+    color: #263b54;
+  }
+}

@@ -1,0 +1,164 @@
+
+.detail-content {
+  --background: #F1F4F6;
+}
+
+/* Imagen del producto */
+.detail-image {
+  background: #FFFFFF;
+  margin: 16px;
+  padding: 20px;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 280px;
+
+  img {
+    width: 100%;
+    max-width: 300px;
+    height: 260px;
+    object-fit: contain;
+  }
+}
+
+/* Tarjeta de información */
+.detail-card {
+  margin: 16px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(38, 58, 82, 0.10);
+
+  ion-card-content {
+    padding: 22px;
+  }
+
+  h1 {
+    color: #263A52;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 8px 0;
+  }
+
+  h3 {
+    color: #263A52;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 20px;
+  }
+}
+
+/* Marca */
+.detail-brand {
+  color: #536F83;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Precio */
+.detail-price {
+  color: #263A52;
+  font-size: 25px;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+/* Separadores */
+.detail-divider {
+  height: 1px;
+  background: #DCE3E8;
+  margin: 18px 0;
+}
+
+/* Descripción e información */
+.detail-description,
+.detail-card p {
+  color: #536273;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Botón agregar al carrito */
+.add-detail-cart {
+  --background: #263A52;
+  --background-hover: #344D68;
+  --color: #FFFFFF;
+  --border-radius: 12px;
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+/* Estado sin producto */
+.detail-empty {
+  text-align: center;
+  padding: 50px 20px;
+  color: #263A52;
+}
+
+/* Pie de página */
+.detail-footer {
+  background: #FFFFFF;
+  --background: #FFFFFF;
+}
+
+
+/* Corregir el pie de página */
+.detail-footer {
+  background: #FFFFFF !important;
+  --background: #FFFFFF !important;
+  border-top: 1px solid #DCE3E8;
+  box-shadow: none;
+}
+
+.detail-footer ion-toolbar {
+  --background: #FFFFFF !important;
+  --color: #263A52;
+  --border-color: #FFFFFF;
+  --min-height: 65px;
+}
+
+.detail-footer ion-button {
+  --color: #263A52;
+  font-weight: 600;
+}
+
+/* Evitar que aparezca una sombra oscura */
+.detail-footer::before {
+  display: none;
+}
+
+/* GESTO DE AMPLIACIÓN DE IMAGEN */
+.detail-image {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.detail-image img {
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform 0.05s linear;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* BOTÓN PARA RESTABLECER EL ZOOM */
+.reset-zoom {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 5;
+
+  --background: #263A52;
+  --color: #FFFFFF;
+  --border-radius: 10px;
+  font-size: 12px;
+}
+
+/* INDICACIÓN DEL GESTO */
+.zoom-hint {
+  text-align: center;
+  color: #536273;
+  font-size: 12px;
+  margin: -5px 16px 12px;
+}

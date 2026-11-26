@@ -1,0 +1,146 @@
+
+<ion-header>
+  <ion-toolbar color="light">
+
+    <ion-button
+      slot="start"
+      fill="clear"
+      routerLink="/productos"
+      aria-label="Regresar">
+
+      <ion-icon name="arrow-back-outline"></ion-icon>
+
+    </ion-button>
+
+    <ion-title>Detalle del producto</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="detail-content">
+
+  <div *ngIf="producto; else productoNoEncontrado">
+
+    <!-- IMAGEN CON GESTO PINCH TO ZOOM -->
+    <div class="detail-image" #imageContainer>
+
+      <img
+        #zoomImage
+        [src]="producto.imagen"
+        [alt]="producto.nombre">
+
+      <ion-button
+        *ngIf="escalaImagen > 1"
+        class="reset-zoom"
+        size="small"
+        fill="solid"
+        (click)="restablecerZoom()">
+
+        Restablecer zoom
+
+      </ion-button>
+
+    </div>
+
+    <p class="zoom-hint">
+      Separa dos dedos para ampliar la imagen
+    </p>
+
+    <!-- INFORMACIÓN DEL PRODUCTO -->
+    <ion-card class="detail-card">
+      <ion-card-content>
+
+        <span class="detail-brand">
+          {{ producto.marca }}
+        </span>
+
+        <h1>{{ producto.nombre }}</h1>
+
+        <h2 class="detail-price">
+          RD$ {{ producto.precio | number:'1.0-0' }}
+        </h2>
+
+        <div class="detail-divider"></div>
+
+        <h3>Descripción</h3>
+
+        <p class="detail-description">
+          {{ producto.descripcion }}
+        </p>
+
+        <div class="detail-divider"></div>
+
+        <h3>Información del producto</h3>
+
+        <p>Marca: {{ producto.marca }}</p>
+        <p>Producto: {{ producto.nombre }}</p>
+        <p>Precio: RD$ {{ producto.precio | number:'1.0-0' }}</p>
+
+        <!-- FAVORITOS -->
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="primary"
+          (click)="alternarFavorito()">
+
+          <ion-icon
+            slot="start"
+            [name]="esFavorito() ? 'heart' : 'heart-outline'">
+          </ion-icon>
+
+          {{ esFavorito() ? 'Quitar de favoritos' : 'Agregar a favoritos' }}
+
+        </ion-button>
+
+        <!-- CARRITO -->
+        <ion-button
+          expand="block"
+          class="add-detail-cart"
+          (click)="agregarAlCarrito()">
+
+          <ion-icon
+            slot="start"
+            name="cart-outline">
+          </ion-icon>
+
+          Agregar al carrito
+
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+  <!-- PRODUCTO NO ENCONTRADO -->
+  <ng-template #productoNoEncontrado>
+
+    <div class="detail-empty">
+
+      <h2>Producto no encontrado</h2>
+
+      <p>No pudimos encontrar la información de este teléfono.</p>
+
+      <ion-button routerLink="/productos">
+        Volver a productos
+      </ion-button>
+
+    </div>
+
+  </ng-template>
+
+</ion-content>
+
+<!-- PIE DE PÁGINA -->
+<ion-footer class="detail-footer">
+  <ion-toolbar>
+    <ion-button
+      expand="block"
+      fill="clear"
+      routerLink="/productos">
+
+      Volver al catálogo
+
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

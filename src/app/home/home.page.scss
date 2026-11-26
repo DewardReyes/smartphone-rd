@@ -1,27 +1,664 @@
-#container {
-  text-align: center;
 
+/* ========================================
+   SMARTPHONE RD - ESTILOS GENERALES
+======================================== */
+
+.store-content {
+  --background: #f1f5f7;
+  --padding-start: 18px;
+  --padding-end: 18px;
+}
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 4px 10px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #9eb6c3;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.user-text span,
+.user-text strong {
+  display: block;
+}
+
+.user-text span {
+  color: #87939c;
+  font-size: 12px;
+}
+
+.user-text strong {
+  color: #26384d;
+  font-size: 15px;
+}
+
+/* ========================================
+   BUSCADOR
+======================================== */
+
+.store-search {
+  --background: #ffffff;
+  --border-radius: 12px;
+  --box-shadow: none;
+  --color: #26384d;
+  --placeholder-color: #929da5;
+  padding: 8px 0 18px;
+}
+
+/* ========================================
+   BANNER PROMOCIONAL
+======================================== */
+
+.hero-banner {
+  min-height: 165px;
+  background: #a2b9c5;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.hero-text {
+  width: 68%;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-text span {
+  font-size: 9px;
+  font-weight: 800;
+  color: #34495a;
+  letter-spacing: 1px;
+}
+
+.hero-text h1 {
+  font-size: 19px;
+  font-weight: 800;
+  color: #172b40;
+  margin: 9px 0;
+  line-height: 1.2;
+}
+
+.hero-text p {
+  color: #34495a;
+  font-size: 11px;
+  margin: 7px 0;
+}
+
+.hero-text ion-button {
+  --background: #26384d;
+  --color: #ffffff;
+  --border-radius: 7px;
+  font-size: 10px;
+  margin: 5px 0 0;
+}
+
+.hero-banner-image {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  right: -8px;
+  bottom: 0;
+  height: 145px;
+  width: 43%;
+  object-fit: contain;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+/* ========================================
+   TÍTULOS DE SECCIÓN
+======================================== */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 23px 2px 12px;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
+.section-heading h2 {
+  font-size: 17px;
+  font-weight: 800;
+  color: #26384d;
   margin: 0;
 }
 
-#container a {
-  text-decoration: none;
+.section-heading span {
+  color: #89949c;
+  font-size: 11px;
+}
+
+/* ========================================
+   CATEGORÍAS
+======================================== */
+
+.categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+  scrollbar-width: none;
+}
+
+.categories::-webkit-scrollbar {
+  display: none;
+}
+
+.categories button {
+  border: 0;
+  white-space: nowrap;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #7d8991;
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.categories button.active {
+  background: #26384d;
+  color: #ffffff;
+}
+
+/* ========================================
+   CATÁLOGO DE PRODUCTOS
+======================================== */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* TARJETA */
+
+.product-card {
+  width: 100%;
+  height: 273px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(31, 49, 64, 0.10);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* IMAGEN DEL PRODUCTO */
+
+.product-image {
+  width: 100%;
+  height: 133px;
+  min-height: 133px;
+  flex-shrink: 0;
+  background: #a2b9c5;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+/* BOTÓN FAVORITOS */
+
+
+/* ========================================
+   BOTÓN DE FAVORITOS
+======================================== */
+
+.product-image ion-button.favorite-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  max-width: 34px;
+  margin: 0;
+
+  --width: 34px;
+  --height: 34px;
+  --min-height: 34px;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+
+  --background: rgba(255, 255, 255, 0.95);
+  --background-hover: #ffffff;
+  --background-activated: #eaf0f5;
+  --border-radius: 50%;
+  --box-shadow: 0 2px 5px rgba(38, 58, 82, 0.15);
+}
+
+.product-image ion-button.favorite-button::part(native) {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.product-image ion-button.favorite-button ion-icon {
+  font-size: 19px;
+}
+
+
+/* INFORMACIÓN DE LA TARJETA */
+
+.product-card ion-card-content.product-info {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* MARCA */
+
+.brand {
+  display: block;
+  color: #89949c;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+/* NOMBRE DEL PRODUCTO */
+
+.product-card h3 {
+  color: #26384d;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  margin: 5px 0 0;
+  min-height: 18px;
+}
+
+/* ========================================
+   PRECIO Y BOTÓN AGREGAR
+======================================== */
+
+.product-bottom {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  align-items: center;
+  column-gap: 6px;
+  box-sizing: border-box;
+}
+
+/* PRECIO */
+
+.product-bottom strong {
+  color: #26394f;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  line-height: 32px;
+}
+
+/* BOTÓN CIRCULAR */
+
+ion-button.add-cart-button {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  max-width: 32px;
+  margin: 0;
+  flex-shrink: 0;
+
+  --width: 32px;
+  --height: 32px;
+  --min-height: 32px;
+  --border-radius: 50%;
+  --background: #26394f;
+  --background-hover: #354d67;
+  --color: #ffffff;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+ion-button.add-cart-button::part(native) {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+ion-button.add-cart-button ion-icon {
+  font-size: 17px;
+  color: #ffffff;
+}
+
+/* ========================================
+   SIN RESULTADOS
+======================================== */
+
+.empty-products {
+  text-align: center;
+  padding: 35px 15px;
+  color: #89949c;
+}
+
+.empty-products ion-icon {
+  font-size: 35px;
+}
+
+.empty-products p {
+  font-size: 13px;
+}
+
+/* ========================================
+   NAVEGACIÓN INFERIOR
+======================================== */
+
+.bottom-navigation {
+  background: #ffffff;
+}
+
+.bottom-navigation ion-toolbar {
+  --background: #ffffff;
+  --border-width: 0;
+}
+
+.nav-items {
+  display: flex;
+  justify-content: space-around;
+  padding: 9px 0;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #aeb7bd;
+  background: transparent;
+  border: none;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.nav-item ion-icon {
+  font-size: 22px;
+}
+
+.nav-item.selected {
+  color: #26384d;
+}
+
+.bottom-space {
+  height: 20px;
+}
+
+/* ========================================
+   PANTALLAS PEQUEÑAS
+======================================== */
+
+@media (max-width: 360px) {
+  .store-content {
+    --padding-start: 12px;
+    --padding-end: 12px;
+  }
+
+  .hero-text h1 {
+    font-size: 17px;
+  }
+
+  .product-card {
+    height: 255px;
+  }
+
+  .product-image {
+    height: 115px;
+    min-height: 115px;
+  }
+
+  .product-card ion-card-content.product-info {
+    padding: 10px;
+  }
+
+  .product-bottom strong {
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   TABLET Y ESCRITORIO
+======================================== */
+
+@media (min-width: 768px) {
+  .store-content {
+    --padding-start: 24px;
+    --padding-end: 24px;
+  }
+
+  .hero-banner {
+    min-height: 190px;
+  }
+
+  .products-grid {
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-card {
+    height: 300px;
+  }
+
+  .product-image {
+    height: 160px;
+    min-height: 160px;
+  }
+}
+
+
+
+/* BOTÓN PERSONALIZADO DEL MENÚ */
+.menu-button-custom {
+  --color: #ffffff;
+  --background: #263A52;
+  --background-hover: #344d6b;
+  --background-activated: #1b2b3d;
+  --border-radius: 12px;
+  --box-shadow: 0 3px 8px rgba(38, 58, 82, 0.18);
+
+  width: 42px;
+  height: 42px;
+  margin: 0 10px 0 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-button-custom ion-icon {
+  font-size: 23px;
+}
+
+
+/* ==================================
+   ENCABEZADO SMARTPHONE RD
+================================== */
+
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px 16px;
+  background: #F1F4F6;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* BOTÓN DEL MENÚ */
+.menu-button-custom {
+  --color: #ffffff;
+  --background: #263A52;
+  --background-hover: #344D6B;
+  --background-activated: #1B2B3D;
+  --border-radius: 13px;
+  --box-shadow: none;
+
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* AVATAR */
+.user-avatar {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 50%;
+  background: #A5BEC9;
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* INFORMACIÓN */
+.user-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.user-text span {
+  color: #7B8995;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.user-text strong {
+  color: #263A52;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.user-text small {
+  color: #7B8995;
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+
+/* BOTÓN DE NOTIFICACIONES */
+.notification-button {
+  --color: #263A52;
+  --background: #E5EDF2;
+  --background-hover: #D8E4EB;
+  --background-activated: #CFDDE6;
+  --border-radius: 50%;
+  --box-shadow: none;
+  --padding-start: 0;
+  --padding-end: 0;
+
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  margin: 0;
+  flex-shrink: 0;
+
+  position: relative;
+}
+
+/* CAMPANA */
+.notification-button ion-icon {
+  font-size: 23px;
+  color: #263A52;
+}
+
+/* INDICADOR */
+.notification-button .notification-dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  background: #D9534F;
+  border: 1.5px solid #E5EDF2;
+}
+
+/* HOVER DEL BOTÓN AGREGAR AL CARRITO */
+.add-cart-button {
+  --background: #263A52;
+  --background-hover: #A5BEC9;
+  --color: #ffffff;
+  --border-radius: 50%;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .add-cart-button:hover {
+    transform: translateY(-3px) scale(1.12);
+    --background: #A5BEC9;
+    --color: #263A52;
+
+    box-shadow: 0 6px 15px rgba(38, 58, 82, 0.25);
+  }
+}
+
+.add-cart-button:active {
+  transform: scale(0.92);
 }

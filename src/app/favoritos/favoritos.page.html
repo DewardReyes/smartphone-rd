@@ -1,0 +1,117 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mis favoritos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="favorites-content">
+
+  <div class="page-heading">
+    <h2>Mis teléfonos favoritos</h2>
+    <p>Guarda los smartphones que más te interesan.</p>
+    <span>{{ favoritos.length }} productos guardados</span>
+  </div>
+
+  <!-- PRODUCTOS FAVORITOS -->
+  <ion-list
+    class="favorites-list"
+    lines="none"
+    *ngIf="favoritos.length > 0">
+
+    <ion-item
+      class="favorite-item"
+      *ngFor="let producto of favoritos">
+
+      <div class="product-image">
+        <img [src]="producto.imagen" [alt]="producto.nombre">
+      </div>
+
+      <ion-label>
+        <span class="product-brand">{{ producto.marca }}</span>
+        <h2>{{ producto.nombre }}</h2>
+        <p class="product-price">
+          RD$ {{ producto.precio | number:'1.0-0' }}
+        </p>
+      </ion-label>
+
+      <ion-button
+        slot="end"
+        fill="clear"
+        color="danger"
+        aria-label="Quitar de favoritos"
+        (click)="eliminarFavorito(producto)">
+
+        <ion-icon name="heart"></ion-icon>
+
+      </ion-button>
+
+    </ion-item>
+
+  </ion-list>
+
+  <!-- CUANDO NO HAY FAVORITOS -->
+  <div
+    class="empty-favorites"
+    *ngIf="favoritos.length === 0">
+
+    <ion-icon name="heart-outline"></ion-icon>
+
+    <h3>Aún no tienes favoritos</h3>
+
+    <p>
+      Explora nuestro catálogo y guarda los teléfonos
+      que más te gusten.
+    </p>
+
+    <ion-button routerLink="/productos">
+      Explorar productos
+    </ion-button>
+
+  </div>
+
+</ion-content>
+
+<!-- NAVEGACIÓN INFERIOR -->
+<ion-footer class="bottom-navigation">
+  <ion-toolbar>
+
+    <div class="nav-items">
+
+      <button
+        class="nav-item"
+        type="button"
+        routerLink="/home">
+        <ion-icon name="home-outline"></ion-icon>
+        <span>Inicio</span>
+      </button>
+
+      <button
+        class="nav-item"
+        type="button"
+        routerLink="/productos">
+        <ion-icon name="phone-portrait-outline"></ion-icon>
+        <span>Productos</span>
+      </button>
+
+      <button
+        class="nav-item selected"
+        type="button">
+        <ion-icon name="heart-outline"></ion-icon>
+        <span>Favoritos</span>
+      </button>
+
+      <button
+  class="nav-item"
+  type="button"
+  routerLink="/carrito">
+
+  <ion-icon name="cart-outline"></ion-icon>
+  <span>Carrito</span>
+
+</button>
+
+    </div>
+
+  </ion-toolbar>
+</ion-footer>

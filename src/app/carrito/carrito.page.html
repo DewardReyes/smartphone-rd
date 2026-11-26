@@ -1,0 +1,200 @@
+
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title>Mi carrito</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="cart-content">
+
+  <!-- ENCABEZADO -->
+  <div class="cart-heading">
+    <h2>Mi carrito de compras</h2>
+    <p>Revisa los productos que deseas comprar.</p>
+    <span>{{ carritoService.cantidadTotal }} artículos</span>
+  </div>
+
+  <!-- CARRITO CON PRODUCTOS -->
+  <div *ngIf="!carritoService.estaVacio">
+
+    <div class="cart-list">
+
+      <div
+        class="cart-item"
+        *ngFor="let producto of carritoService.productos">
+
+        <!-- IMAGEN -->
+        <div class="cart-image">
+          <img
+            [src]="producto.imagen"
+            [alt]="producto.nombre">
+        </div>
+
+        <!-- INFORMACIÓN -->
+        <div class="cart-product-info">
+
+          <span class="product-brand">
+            {{ producto.marca }}
+          </span>
+
+          <h3>{{ producto.nombre }}</h3>
+
+          <strong>
+            RD$ {{ producto.precio | number:'1.0-0' }}
+          </strong>
+
+          <!-- CONTROL DE CANTIDAD -->
+          <div class="quantity-control">
+
+            <ion-button
+              fill="clear"
+              size="small"
+              aria-label="Disminuir cantidad"
+              (click)="disminuir(producto)">
+
+              <ion-icon name="remove-outline"></ion-icon>
+
+            </ion-button>
+
+            <span>{{ producto.cantidad }}</span>
+
+            <ion-button
+              fill="clear"
+              size="small"
+              aria-label="Aumentar cantidad"
+              (click)="aumentar(producto)">
+
+              <ion-icon name="add-outline"></ion-icon>
+
+            </ion-button>
+
+          </div>
+
+        </div>
+
+        <!-- ELIMINAR -->
+        <ion-button
+          fill="clear"
+          color="danger"
+          aria-label="Eliminar producto"
+          (click)="eliminar(producto)">
+
+          <ion-icon name="trash-outline"></ion-icon>
+
+        </ion-button>
+
+      </div>
+
+    </div>
+
+    <!-- RESUMEN DE COMPRA -->
+    <div class="cart-summary">
+
+      <h3>Resumen de compra</h3>
+
+      <div class="summary-row">
+        <span>Productos</span>
+        <strong>{{ carritoService.cantidadTotal }}</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <strong>
+          RD$ {{ carritoService.subtotal | number:'1.0-0' }}
+        </strong>
+      </div>
+
+      <div class="summary-row total-row">
+        <span>Total</span>
+        <strong>
+          RD$ {{ carritoService.subtotal | number:'1.0-0' }}
+        </strong>
+      </div>
+
+      <ion-button
+        expand="block"
+        class="checkout-button"
+        disabled="true">
+        Continuar compra
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="clear"
+        color="danger"
+        (click)="vaciarCarrito()">
+        Vaciar carrito
+      </ion-button>
+
+    </div>
+
+  </div>
+
+  <!-- CARRITO VACÍO -->
+  <div
+    class="empty-cart"
+    *ngIf="carritoService.estaVacio">
+
+    <ion-icon name="cart-outline"></ion-icon>
+
+    <h2>Tu carrito está vacío</h2>
+
+    <p>Agrega tus smartphones favoritos para comenzar.</p>
+
+    <ion-button routerLink="/productos">
+      Explorar productos
+    </ion-button>
+
+  </div>
+
+</ion-content>
+
+<!-- NAVEGACIÓN INFERIOR -->
+<ion-footer class="bottom-navigation">
+  <ion-toolbar>
+
+    <div class="nav-items">
+
+      <button
+        class="nav-item"
+        type="button"
+        routerLink="/home">
+
+        <ion-icon name="home-outline"></ion-icon>
+        <span>Inicio</span>
+
+      </button>
+
+      <button
+        class="nav-item"
+        type="button"
+        routerLink="/productos">
+
+        <ion-icon name="phone-portrait-outline"></ion-icon>
+        <span>Productos</span>
+
+      </button>
+
+      <button
+        class="nav-item"
+        type="button"
+        routerLink="/favoritos">
+
+        <ion-icon name="heart-outline"></ion-icon>
+        <span>Favoritos</span>
+
+      </button>
+
+      <button
+        class="nav-item selected"
+        type="button">
+
+        <ion-icon name="cart-outline"></ion-icon>
+        <span>Carrito</span>
+
+      </button>
+
+    </div>
+
+  </ion-toolbar>
+</ion-footer>

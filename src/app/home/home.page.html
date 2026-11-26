@@ -1,21 +1,215 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Blank </ion-title>
-  </ion-toolbar>
-</ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="store-content">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
+  
+
+<!-- ENCABEZADO PRINCIPAL -->
+<div class="top-header">
+
+  <div class="header-left">
+
+    <!-- BOTÓN DEL MENÚ -->
+    <ion-menu-button
+      class="menu-button-custom"
+      menu="main-menu"
+      autoHide="false"
+      aria-label="Abrir menú">
+    </ion-menu-button>
+
+    <!-- IDENTIDAD DE LA TIENDA -->
+    <div class="user-avatar">SR</div>
+
+    <div class="user-text">
+      <span>BIENVENIDO A</span>
+      <strong>SmartPhone RD</strong>
+      <small>Tu tecnología, más cerca de ti</small>
+    </div>
+
   </div>
+
+ <!-- NOTIFICACIONES -->
+<ion-button
+  class="notification-button"
+  fill="clear"
+  aria-label="Notificaciones">
+
+  <ion-icon name="notifications-outline"></ion-icon>
+
+  <span class="notification-dot"></span>
+
+</ion-button>
+
+</div>
+
+
+  <!-- BUSCADOR -->
+  <ion-searchbar
+    placeholder="Buscar teléfonos..."
+    [(ngModel)]="busqueda"
+    class="store-search"
+    animated="true">
+  </ion-searchbar>
+
+  <!-- BANNER PRINCIPAL -->
+  <div class="hero-banner">
+    <div class="hero-text">
+      <span>TECNOLOGÍA PARA TI</span>
+
+      <h1>Descubre tu próximo smartphone</h1>
+
+      <p>Innovación y calidad en un solo lugar.</p>
+
+      <ion-button
+        size="small"
+        (click)="verProducto(productos[0])">
+        Comprar ahora
+      </ion-button>
+    </div>
+
+    <img
+      class="hero-banner-image"
+      src="assets/productos/banner.webp"
+      alt="Teléfono inteligente">
+  </div>
+
+  <!-- CATEGORÍAS -->
+  <div class="section-heading">
+    <h2>Categorías</h2>
+  </div>
+
+  <div class="categories">
+    <button
+      *ngFor="let categoria of categorias"
+      type="button"
+      [class.active]="categoriaSeleccionada === categoria"
+      (click)="seleccionarCategoria(categoria)">
+      {{ categoria }}
+    </button>
+  </div>
+
+  <!-- PRODUCTOS -->
+  <div class="section-heading">
+    <h2>Nuevos productos</h2>
+    <span>{{ productosFiltrados.length }} artículos</span>
+  </div>
+
+  <div class="products-grid">
+
+    <ion-card
+      class="product-card"
+      *ngFor="let producto of productosFiltrados">
+
+      <!-- IMAGEN DEL PRODUCTO -->
+      <div class="product-image">
+        <img
+          [src]="producto.imagen"
+          [alt]="producto.nombre">
+
+        <!-- BOTÓN DE FAVORITOS -->
+        <ion-button
+          class="favorite-button"
+          fill="clear"
+          aria-label="Agregar o quitar de favoritos"
+          (click)="alternarFavorito(producto)">
+
+          <ion-icon
+            [name]="esFavorito(producto) ? 'heart' : 'heart-outline'"
+            [color]="esFavorito(producto) ? 'danger' : 'medium'">
+          </ion-icon>
+
+        </ion-button>
+      </div>
+
+      <!-- INFORMACIÓN DEL PRODUCTO -->
+      <ion-card-content class="product-info">
+
+        <div class="product-description">
+          <span class="brand">{{ producto.marca }}</span>
+
+          <h3>{{ producto.nombre }}</h3>
+        </div>
+
+        <!-- PRECIO Y BOTÓN -->
+        <div class="product-bottom">
+          <strong>
+            RD$ {{ producto.precio | number:'1.0-0' }}
+          </strong>
+
+          <ion-button
+            class="add-cart-button"
+            shape="round"
+            aria-label="Agregar al carrito"
+            (click)="agregarAlCarrito(producto)">
+
+            <ion-icon name="add-outline"></ion-icon>
+
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+  <!-- MENSAJE SI NO HAY PRODUCTOS -->
+  <div
+    class="empty-products"
+    *ngIf="productosFiltrados.length === 0">
+
+    <ion-icon name="search-outline"></ion-icon>
+
+    <p>No encontramos teléfonos con esa búsqueda.</p>
+  </div>
+
+  <div class="bottom-space"></div>
+
 </ion-content>
+
+<!-- NAVEGACIÓN INFERIOR -->
+<ion-footer class="bottom-navigation">
+  <ion-toolbar>
+    <div class="nav-items">
+
+      <!-- INICIO -->
+      <button
+        class="nav-item selected"
+        type="button"
+        routerLink="/home">
+
+        <ion-icon name="home-outline"></ion-icon>
+        <span>Inicio</span>
+      </button>
+
+      <!-- PRODUCTOS -->
+      <button
+        class="nav-item"
+        type="button"
+        routerLink="/productos">
+
+        <ion-icon name="phone-portrait-outline"></ion-icon>
+        <span>Productos</span>
+      </button>
+
+      <!-- FAVORITOS -->
+      <button
+        class="nav-item"
+        type="button"
+        routerLink="/favoritos">
+
+        <ion-icon name="heart-outline"></ion-icon>
+        <span>Favoritos</span>
+      </button>
+
+      <!-- CARRITO -->
+      <button
+        class="nav-item"
+        type="button"
+        routerLink="/carrito">
+
+        <ion-icon name="cart-outline"></ion-icon>
+        <span>Carrito</span>
+      </button>
+
+    </div>
+  </ion-toolbar>
+</ion-footer>

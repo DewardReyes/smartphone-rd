@@ -35,3 +35,115 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+
+
+/* ==========================================
+   SMARTPHONE RD - MENÚ LATERAL
+========================================== */
+
+ion-menu.smartphone-menu {
+  --width: 280px;
+  --max-width: 85%;
+  --background: #ffffff;
+  --color: #263A52;
+}
+
+/* Panel principal */
+ion-menu.smartphone-menu::part(container) {
+  background: #ffffff;
+  border-radius: 0 16px 16px 0;
+}
+
+/* Encabezado */
+ion-menu.smartphone-menu ion-header {
+  box-shadow: none;
+}
+
+ion-menu.smartphone-menu ion-toolbar {
+  --background: #263A52;
+  --color: #ffffff;
+  --border-width: 0;
+  min-height: 65px;
+}
+
+ion-menu.smartphone-menu ion-title {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* Contenido */
+ion-menu.smartphone-menu ion-content {
+  --background: #ffffff;
+  --color: #263A52;
+}
+
+ion-menu.smartphone-menu ion-list {
+  background: #ffffff;
+  padding: 12px 10px;
+}
+
+/* Opciones de navegación */
+ion-menu.smartphone-menu ion-item {
+  --background: #ffffff;
+  --background-hover: #F1F4F6;
+  --background-activated: #E8EEF2;
+  --color: #263A52;
+  --border-color: #E5E9ED;
+  --padding-start: 14px;
+  --inner-padding-end: 12px;
+
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+/* Íconos */
+ion-menu.smartphone-menu ion-item ion-icon {
+  color: #263A52;
+  font-size: 22px;
+  margin-right: 8px;
+}
+
+/* Texto */
+ion-menu.smartphone-menu ion-label {
+  color: #263A52;
+}
+
+/* ENCABEZADO BLANCO DEL MENÚ */
+ion-menu.smartphone-menu ion-toolbar.menu-toolbar {
+  --background: #ffffff !important;
+  --color: #263A52 !important;
+  --border-width: 0;
+  --min-height: 65px;
+  box-shadow: none;
+}
+
+ion-menu.smartphone-menu ion-toolbar.menu-toolbar ion-title {
+  color: #263A52 !important;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: left;
+  padding-left: 20px;
+}
+
+/* BOTÓN DEL MENÚ SMARTPHONE RD */
+.menu-button-custom {
+  --color: #ffffff;
+  --background: #263A52;
+  --background-hover: #344D6B;
+  --background-activated: #1B2B3D;
+  --border-radius: 12px;
+  --box-shadow: none;
+
+  width: 42px;
+  height: 42px;
+  margin: 0 10px 0 0;
+}
+
+/* TAMAÑO DEL ICONO INTERNO DE IONIC */
+.menu-button-custom::part(icon) {
+  font-size: 24px;
+}
