@@ -1,8 +1,16 @@
 
-import { Component } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  ChangeDetectorRef,
+  NgZone
+} from '@angular/core';
+
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 import {
   IonContent,
@@ -13,7 +21,9 @@ import {
   IonCardContent,
   IonFooter,
   IonToolbar,
-  IonMenuButton
+  IonMenuButton,
+  IonRefresher,
+  IonRefresherContent
 } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
@@ -27,11 +37,14 @@ import {
   personOutline,
   addOutline,
   searchOutline,
-  phonePortraitOutline
+  phonePortraitOutline,
+  wifiOutline,
+  cloudOfflineOutline
 } from 'ionicons/icons';
 
 import { FavoritosService } from '../favoritos/favoritos.service';
 import { CarritoService } from '../carrito/carrito.service';
+import { NetworkService } from '../services/network';
 
 // MODELO DE PRODUCTOS
 interface Producto {
@@ -58,14 +71,21 @@ interface Producto {
     IonCardContent,
     IonFooter,
     IonToolbar,
-    IonMenuButton
+    IonMenuButton,
+    IonRefresher,
+    IonRefresherContent
   ]
 })
 
-export class HomePage {
+export class HomePage implements OnInit, OnDestroy {
+
+  // ESTADO DE CONEXIÓN
+  conectado: boolean | null = null;
+
+  private networkSubscription?: Subscription;
 
   // BUSCADOR
-  busqueda: string = '';
+  busqueda = '';
 
   // CATEGORÍAS
   categorias: string[] = [
@@ -75,7 +95,7 @@ export class HomePage {
     'Xiaomi'
   ];
 
-  categoriaSeleccionada: string = 'Todos';
+  categoriaSeleccionada = 'Todos';
 
   // CATÁLOGO DE PRODUCTOS
   productos: Producto[] = [
@@ -108,7 +128,10 @@ export class HomePage {
   // CONSTRUCTOR Y SERVICIOS
   constructor(
     public favoritosService: FavoritosService,
-    public carritoService: CarritoService
+    public carritoService: CarritoService,
+    private networkService: NetworkService,
+    private cdr: ChangeDetectorRef,
+    private zone: NgZone
   ) {
 
     // REGISTRO DE ICONOS
@@ -121,15 +144,75 @@ export class HomePage {
       personOutline,
       addOutline,
       searchOutline,
-      phonePortraitOutline
+      phonePortraitOutline,
+      wifiOutline,
+      cloudOfflineOutline
     });
+
+  }
+
+  // INICIAR DETECTOR DE RED
+  ngOnInit(): void {
+
+    this.networkSubscription =
+      this.networkService.networkStatus$.subscribe(status => {
+
+        if (status === null) {
+          return;
+        }
+
+        // Ejecutar el cambio dentro de Angular
+        this.zone.run(() => {
+
+          this.conectado = status.connected;
+
+          console.log(
+            'HOME - Estado de conexión:',
+            this.conectado ? 'EN LÍNEA' : 'SIN CONEXIÓN'
+          );
+
+          // Actualizar inmediatamente la interfaz
+          this.cdr.detectChanges();
+
+        });
+
+      });
+
+  }
+
+  // LIBERAR SUSCRIPCIÓN
+  ngOnDestroy(): void {
+
+    this.networkSubscription?.unsubscribe();
+
+  }
+
+  // ACTUALIZAR LA PÁGINA AL DESLIZAR
+  async actualizarPagina(event: any): Promise<void> {
+
+    try {
+
+      console.log('Actualización manual de la página');
+
+    } catch (error) {
+
+      console.error(
+        'Error al actualizar la página:',
+        error
+      );
+
+    } finally {
+
+      event.target.complete();
+
+    }
 
   }
 
   // FILTRAR PRODUCTOS
   get productosFiltrados(): Producto[] {
 
-    return this.productos.filter((producto) => {
+    return this.productos.filter(producto => {
 
       const textoBusqueda = this.busqueda
         .toLowerCase()
@@ -151,32 +234,42 @@ export class HomePage {
 
   // SELECCIONAR CATEGORÍA
   seleccionarCategoria(categoria: string): void {
+
     this.categoriaSeleccionada = categoria;
+
   }
 
   // SELECCIONAR PRODUCTO
   verProducto(producto: Producto): void {
+
     console.log('Producto seleccionado:', producto);
+
   }
 
-  // COMPROBAR SI UN PRODUCTO ES FAVORITO
+  // COMPROBAR SI ES FAVORITO
   esFavorito(producto: Producto): boolean {
+
     return this.favoritosService.esFavorito(producto);
+
   }
 
   // AGREGAR O QUITAR DE FAVORITOS
   alternarFavorito(producto: Producto): void {
+
     this.favoritosService.alternar(producto);
+
   }
 
   // AGREGAR PRODUCTO AL CARRITO
   agregarAlCarrito(producto: Producto): void {
+
     this.carritoService.agregar(producto);
 
     console.log(
       'Producto agregado al carrito:',
       producto.nombre
     );
+
   }
 
 }

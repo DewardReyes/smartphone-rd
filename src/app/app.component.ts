@@ -1,6 +1,7 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 import {
   IonApp,
@@ -15,7 +16,8 @@ import {
   IonItem,
   IonIcon,
   IonLabel,
-  IonMenuToggle
+  IonMenuToggle,
+  IonBadge
 } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
@@ -25,12 +27,17 @@ import {
   phonePortraitOutline,
   heartOutline,
   cartOutline,
-  menuOutline
+  menuOutline,
+  wifiOutline,
+  cloudOfflineOutline
 } from 'ionicons/icons';
+
+import { NetworkService } from './services/network';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
+  styleUrls: ['app.component.scss'],
   imports: [
     IonApp,
     IonRouterOutlet,
@@ -45,20 +52,38 @@ import {
     IonIcon,
     IonLabel,
     IonMenuToggle,
+    IonBadge,
     RouterLink,
     RouterLinkActive
   ],
 })
-export class AppComponent {
+export class AppComponent implements OnInit, OnDestroy {
 
-  constructor() {
+  conectado = true;
+  private networkSubscription?: Subscription;
+
+  constructor(private networkService: NetworkService) {
     addIcons({
       homeOutline,
       phonePortraitOutline,
       heartOutline,
       cartOutline,
-      menuOutline
+      menuOutline,
+      wifiOutline,
+      cloudOfflineOutline
     });
   }
 
+  ngOnInit() {
+    this.networkSubscription = this.networkService.networkStatus$
+      .subscribe(status => {
+        if (status !== null) {
+          this.conectado = status.connected;
+        }
+      });
+  }
+
+  ngOnDestroy() {
+    this.networkSubscription?.unsubscribe();
+  }
 }

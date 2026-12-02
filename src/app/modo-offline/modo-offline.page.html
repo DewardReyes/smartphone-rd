@@ -1,0 +1,220 @@
+<ion-header class="offline-header">
+  <ion-toolbar>
+
+    <!-- BOTÓN PARA REGRESAR AL INICIO -->
+   <ion-buttons slot="start" class="back-button-container">
+  <ion-button
+    routerLink="/home"
+    routerDirection="root"
+    class="home-button"
+    aria-label="Volver al inicio">
+
+    <ion-icon name="home-outline" slot="start"></ion-icon>
+    <span>Inicio</span>
+
+  </ion-button>
+</ion-buttons>
+
+    <ion-title>
+      <span class="brand">SMARTPHONE</span>
+      <span class="brand-accent"> RD</span>
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="offline-content">
+
+  <div class="page-container">
+
+    <!-- PRESENTACIÓN -->
+    <section class="welcome-section">
+      <span class="eyebrow">SISTEMA DE CONECTIVIDAD</span>
+      <h1>Modo Offline</h1>
+      <p>Gestiona tus operaciones incluso cuando no tengas Internet.</p>
+    </section>
+
+    <!-- ESTADO DE CONEXIÓN -->
+    <ion-card class="offline-card connection-card">
+      <ion-card-content>
+
+        <div class="card-heading">
+          <div class="icon-box blue">
+            <ion-icon name="wifi-outline"></ion-icon>
+          </div>
+
+          <div>
+            <span class="section-label">ESTADO DE RED</span>
+            <h2>Conectividad</h2>
+          </div>
+        </div>
+
+        <div class="connection-status">
+
+          <span
+            class="status-indicator"
+            [class.online]="conectado === true"
+            [class.offline]="conectado === false">
+          </span>
+
+          <span
+            class="status-text"
+            [class.online-text]="conectado === true"
+            [class.offline-text]="conectado === false">
+
+            {{ conectado === true ? 'Conectado a Internet' :
+               conectado === false ? 'Sin conexión a Internet' :
+               'Comprobando conexión...' }}
+
+          </span>
+
+        </div>
+
+        <p class="card-description">{{ mensaje }}</p>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- ALMACENAMIENTO LOCAL -->
+    <ion-card class="offline-card storage-card">
+      <ion-card-content>
+
+        <div class="card-heading">
+          <div class="icon-box purple">
+            <ion-icon name="server-outline"></ion-icon>
+          </div>
+
+          <div>
+            <span class="section-label">DATOS LOCALES</span>
+            <h2>Almacenamiento</h2>
+          </div>
+        </div>
+
+        <div class="counter-container">
+          <span class="counter">{{ pendientes }}</span>
+          <span class="counter-label">Operaciones pendientes</span>
+        </div>
+
+        <ion-button
+          expand="block"
+          class="primary-button"
+          (click)="guardarPrueba()">
+
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Guardar operación de prueba
+
+        </ion-button>
+
+        <p class="helper-text">
+          Tus operaciones se conservan en el dispositivo.
+        </p>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- PROCESAMIENTO -->
+    <ion-card class="offline-card sync-card">
+      <ion-card-content>
+
+        <div class="card-heading">
+          <div class="icon-box green">
+            <ion-icon name="sync-outline"></ion-icon>
+          </div>
+
+          <div>
+            <span class="section-label">GESTIÓN DE DATOS</span>
+            <h2>Procesamiento</h2>
+          </div>
+        </div>
+
+        <p class="card-description sync-description">
+          Procesa las operaciones guardadas cuando recuperes
+          la conexión a Internet.
+        </p>
+
+        <ion-button
+          expand="block"
+          class="success-button"
+          [disabled]="!conectado || pendientes === 0 || procesando"
+          (click)="procesarPendientes()">
+
+          <ion-icon name="cloud-upload-outline" slot="start"></ion-icon>
+
+          {{ procesando ? 'Procesando...' : 'Procesar operaciones' }}
+
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- HISTORIAL -->
+    <section class="history-section">
+
+      <div class="history-heading">
+        <div>
+          <span class="section-label">REGISTRO DE ACTIVIDAD</span>
+          <h2>Historial de operaciones</h2>
+        </div>
+
+        <span class="history-count">{{ historial.length }}</span>
+      </div>
+
+      <!-- HISTORIAL VACÍO -->
+      <div *ngIf="historial.length === 0" class="empty-history">
+
+        <ion-icon name="document-text-outline"></ion-icon>
+
+        <h3>Sin operaciones procesadas</h3>
+
+        <p>
+          Cuando proceses operaciones, aparecerán aquí.
+        </p>
+
+      </div>
+
+      <!-- OPERACIONES PROCESADAS -->
+      <ion-card
+        class="history-card"
+        *ngFor="let operacion of historial">
+
+        <ion-card-content>
+
+          <div class="history-item">
+
+            <div class="history-icon">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+            </div>
+
+            <div class="history-info">
+
+              <h3>{{ operacion.tipo }}</h3>
+
+              <p>
+                Registrada: {{ formatearFecha(operacion.fecha) }}
+              </p>
+
+              <p>
+                Procesada: {{ formatearFecha(operacion.fechaProcesamiento) }}
+              </p>
+
+              <span class="processed-label">
+                Procesada localmente
+              </span>
+
+            </div>
+
+          </div>
+
+        </ion-card-content>
+      </ion-card>
+
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <div class="footer-note">
+      SMARTPHONE RD · SISTEMA OFFLINE
+    </div>
+
+  </div>
+
+</ion-content>
